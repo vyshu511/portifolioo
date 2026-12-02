@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vyshnavi Manam | Dashboard Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--surface:#fff;--text:#16192c;--muted:#5d6480;--line:#e3e7f1;--brand:#5b4bdb;--brand2:#e8e5ff;--ok:#12a36b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1220;--surface:#171b2e;--text:#eef0fa;--muted:#9aa2c4;--line:#262b45;--brand:#8b7dff;--brand2:#25225a;--ok:#3ed598}}
+:root[data-theme="dark"]{--bg:#0f1220;--surface:#171b2e;--text:#eef0fa;--muted:#9aa2c4;--line:#262b45;--brand:#8b7dff;--brand2:#25225a;--ok:#3ed598}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;background:var(--surface);border-right:1px solid var(--line);padding:24px 18px;display:flex;flex-direction:column;gap:16px;overflow-y:auto}
+.profile{text-align:center}
+.avatar{position:relative;width:112px;height:112px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(135deg,var(--brand),#a78bfa);display:grid;place-items:center;color:#fff;font-size:34px;font-weight:700;overflow:hidden;cursor:pointer;border:4px solid var(--brand2)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.avatar.has img{display:block}
+.avatar .hint{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);font-size:10px;font-weight:500;padding:3px 0;opacity:0;transition:.2s}
+.avatar:hover .hint{opacity:1}
+.profile h1{font-size:18px;margin:0}.profile p{margin:2px 0 8px;color:var(--muted);font-size:13px}
+.status{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);padding:3px 10px;border-radius:99px}
+.status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{padding:9px 12px;border-radius:10px;color:var(--muted);font-weight:500}
+nav a:hover,nav a.active{background:var(--brand2);color:var(--brand)}
+.side-foot{margin-top:auto;display:flex;gap:8px}
+.btn{display:inline-block;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:13px;cursor:pointer;color:var(--text);font-family:inherit}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+main{padding:28px clamp(16px,3vw,40px);max-width:1200px;width:100%}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.topbar h2{margin:0;font-size:24px}.topbar p{margin:0;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:22px}
+.kpi small{color:var(--muted);font-weight:500}.kpi b{display:block;font-size:28px;color:var(--brand);line-height:1.2;margin-top:4px}
+section{margin-bottom:28px}
+section>h3{font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+section>h3:before{content:"";width:4px;height:16px;background:var(--brand);border-radius:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{font-size:12px;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--brand2);color:var(--brand)}
+.card h4{margin:0 0 2px;font-size:15px}.card .sub{color:var(--muted);font-size:13px;margin:0 0 6px}
+.card p{margin:6px 0 0;color:var(--muted)}
+.proj .cat{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.proj .ico{font-size:24px}.proj .top{display:flex;justify-content:space-between;align-items:center}
+.proj a.link{display:inline-block;margin-top:12px;font-weight:600;color:var(--brand);font-size:13px}
+.proj.feat{border-color:var(--brand)}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:18px;display:grid;gap:14px}
+.tl .card{position:relative}.tl .card:before{content:"";position:absolute;left:-26px;top:22px;width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.date{font-size:12px;font-weight:700;color:var(--brand)}
+ul.cert{margin:0;padding-left:18px;color:var(--muted)}
+.contact{background:linear-gradient(135deg,var(--brand),#7c6cf0);color:#fff;border:0}
+.contact p{color:#fff;opacity:.9}.contact .btn{background:#fff;color:#3a2fa8;border:0}
+.contact .links{display:flex;gap:14px;margin-top:14px;font-weight:600}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 0 20px}
+@media(max-width:860px){
+.app{grid-template-columns:1fr}
+aside{position:static;height:auto;flex-direction:column;border-right:0;border-bottom:1px solid var(--line);padding:18px}
+nav{flex-direction:row;overflow-x:auto;gap:4px}nav a{white-space:nowrap}
+.side-foot{margin-top:0}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="profile">
+    <label class="avatar" id="avatar" title="Click to upload your photo">
+      <span id="initials">VM</span>
+      <img id="avatarImg" alt="Vyshnavi Manam profile photo">
+      <span class="hint">Change photo</span>
+      <input type="file" id="photo" accept="image/*" hidden>
+    </label>
+    <h1>Vyshnavi Manam</h1>
+    <p>AI &amp; Data Science Student</p>
+    <span class="status">Open to opportunities</span>
+  </div>
+  <nav id="nav">
+    <a href="#overview" class="active">Overview</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Internships</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="side-foot">
+    <button class="btn" id="theme">Theme</button>
+    <a class="btn primary" href="mailto:vyshnavimanam23@gmail.com">Hire me</a>
+  </div>
+</aside>
+
+<main>
+  <div class="topbar" id="overview">
+    <div><h2>Portfolio Dashboard</h2><p>Hello, I’m Vyshnavi — an aspiring software developer passionate about Python, AI and ML.</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn" href="https://github.com/vyshu511" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/vyshnavi-manam-853a5b2b6" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://leetcode.com/u/vyshnavimanam/" target="_blank" rel="noopener">LeetCode ↗</a>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="card kpi"><small>CGPA</small><b>9.12 / 10</b></div>
+    <div class="card kpi"><small>LeetCode problems</small><b>235+</b></div>
+    <div class="card kpi"><small>Projects</small><b>8</b></div>
+  </div>
+
+  <section id="about"><h3>About me</h3>
+    <div class="card"><p style="margin-top:0">I am a B.Tech student specializing in Artificial Intelligence and Data Science at Vignan’s Institute of Information Technology (graduating 2027). I enjoy exploring new technologies and building applications that address real-world challenges, and I keep improving through internships, academic projects and coding practice.</p></div>
+  </section>
+
+  <section id="skills"><h3>Technical skills</h3>
+    <div class="grid2">
+      <div class="card"><h4>Programming</h4><div class="chips"><span>Python</span><span>SQL</span></div></div>
+      <div class="card"><h4>AI &amp; Machine Learning</h4><div class="chips"><span>CNN</span><span>TensorFlow</span><span>Keras</span><span>MobileNetV2</span></div></div>
+      <div class="card"><h4>Web Development</h4><div class="chips"><span>HTML5</span><span>CSS3</span><span>Flask</span></div></div>
+      <div class="card"><h4>Core Concepts</h4><div class="chips"><span>DSA</span><span>OOP</span><span>DBMS</span><span>OS</span><span>Computer Networks</span></div></div>
+      <div class="card"><h4>Developer Tools</h4><div class="chips"><span>Git</span><span>GitHub</span><span>VS Code</span></div></div>
+      <div class="card"><h4>Computer Vision</h4><div class="chips"><span>OpenCV</span><span>Image Processing</span></div></div>
+    </div>
+  </section>
+
+  <section id="experience"><h3>Internship experience</h3>
+    <div class="tl">
+      <div class="card"><span class="date">May – June 2026</span><h4>Artificial Intelligence Intern</h4><p class="sub">Edunet Foundation | AICTE Collaboration</p><p>Participated in an AI-focused internship to strengthen my understanding of AI concepts through practical, project-oriented learning.</p></div>
+      <div class="card"><span class="date">August – September 2025</span><h4>Frontend Development Intern</h4><p class="sub">Edunet Foundation</p><p>Worked on a frontend e-commerce website and gained hands-on experience building and styling web pages with HTML and CSS.</p></div>
+    </div>
+  </section>
+
+  <section id="projects"><h3>Projects &amp; applications</h3>
+    <div class="grid2" id="projGrid"></div>
+  </section>
+
+  <section id="education"><h3>Education</h3>
+    <div class="card"><span class="date">2023 – 2027</span><h4>Bachelor of Technology — Artificial Intelligence and Data Science</h4><p class="sub">Vignan’s Institute of Information Technology</p><div class="chips"><span>CGPA 9.12 / 10</span></div></div>
+  </section>
+
+  <section id="achievements"><h3>Achievements &amp; certifications</h3>
+    <div class="grid2">
+      <div class="card"><h4>235+ LeetCode problems</h4><p>Consistent coding and problem-solving practice.</p><a class="link" href="https://leetcode.com/u/vyshnavimanam/" target="_blank" rel="noopener" style="color:var(--brand);font-weight:600;font-size:13px">View profile ↗</a></div>
+      <div class="card"><h4>Certifications</h4><ul class="cert"><li>Python Programming – GUVI</li><li>SQL – GeeksforGeeks</li><li>Introduction to HTML – Simplilearn</li><li>AI Fundamentals – IBM SkillsBuild</li></ul></div>
+    </div>
+  </section>
+
+  <section id="contact"><div class="card contact">
+    <h3 style="margin:0 0 6px;font-size:20px">Let’s connect &amp; build something great.</h3>
+    <p style="margin:0 0 14px">I’m open to opportunities, collaborations and learning experiences.</p>
+    <a class="btn" href="mailto:vyshnavimanam23@gmail.com">vyshnavimanam23@gmail.com ↗</a>
+    <div class="links"><a href="https://github.com/vyshu511" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/vyshnavi-manam-853a5b2b6" target="_blank" rel="noopener">LinkedIn</a><a href="https://leetcode.com/u/vyshnavimanam/" target="_blank" rel="noopener">LeetCode</a></div>
+  </div></section>
+
+  <footer>© <span id="year"></span> Vyshnavi Manam. All rights reserved.</footer>
+</main>
+</div>
+
+<script>
+var P=[
+["🌿","AI / MACHINE LEARNING","LeafScope","CNN-Based Plant Disease Detection System","Detects plant diseases from leaf images using a MobileNetV2 deep learning model, with top-three predictions, severity estimation and symptom information.",["Python","TensorFlow","Keras","Flask","OpenCV"],"https://leaf-disease-detection-sysyem.onrender.com/",1],
+["🌍","SUSTAINABILITY","Carbon Footprint Tracker","Environmental Awareness Application","Web app for tracking carbon footprint and promoting sustainable lifestyle choices.",["Python","HTML","CSS"],"https://carbonfootprinttracker-wjmh.onrender.com/"],
+["📅","WEB DEVELOPMENT","EduAlert","Faculty Meeting Reminder System","Helps organize faculty meeting reminders and makes meeting information easier to access.",["HTML","CSS","JavaScript"],"https://vyshu511.github.io/edualert/"],
+["💧","WATER / ENVIRONMENT","Aqua Adviser","Water Advisory Project","Helps users explore water awareness and advisory resources.",["Web Development","Python"],"https://vyshu511.github.io/aquaadiviser/"],
+["🥬","SUSTAINABILITY","Organic Food Tracker","Organic Food Awareness Application","Promotes awareness of healthy and sustainable food choices.",["HTML","CSS"],"https://vyshu511.github.io/organicfoodtracker/"],
+["🛍️","FRONTEND","E-Commerce Website","Online Shopping Frontend","Practice project covering page layouts, structure and styling for an e-commerce UI.",["HTML","CSS","JavaScript"],"https://vyshu511.github.io/e-commerce/"],
+["🛡️","SOCIAL IMPACT","SafeHer","Women’s Safety Project","Focused on women’s safety and awareness with accessible digital support.",["HTML","CSS"],"https://vyshu511.github.io/safeher/"],
+["💬","AI / CHATBOT","Women Wellness Companion","Wellness Information Chatbot","Accessible conversational experience around women’s wellness information.",["Python","AI","Chatbot"],"https://vyshu511.github.io/WomenWellnessCompanionChatbot/"]];
+document.getElementById("projGrid").innerHTML=P.map(function(p){
+return '<article class="card proj'+(p[7]?' feat':'')+'"><div class="top"><span class="cat">'+p[1]+'</span><span class="ico">'+p[0]+'</span></div><h4 style="margin-top:6px">'+p[2]+'</h4><p class="sub">'+p[3]+'</p><p>'+p[4]+'</p><div class="chips">'+p[5].map(function(t){return '<span>'+t+'</span>'}).join('')+'</div><a class="link" href="'+p[6]+'" target="_blank" rel="noopener">Live demo ↗</a></article>'}).join('');
+document.getElementById("year").textContent=new Date().getFullYear();
+
+/* profile photo: click avatar to upload; remembered in this browser */
+var av=document.getElementById("avatar"),img=document.getElementById("avatarImg");
+function setPhoto(src){img.src=src;av.classList.add("has")}
+try{var s=localStorage.getItem("vm-photo");if(s)setPhoto(s)}catch(e){}
+document.getElementById("photo").addEventListener("change",function(e){
+var f=e.target.files[0];if(!f)return;var r=new FileReader();
+r.onload=function(){var im=new Image();im.onload=function(){
+var c=document.createElement("canvas"),n=240;c.width=c.height=n;var x=c.getContext("2d");
+var m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,n,n);
+var d=c.toDataURL("image/jpeg",.85);setPhoto(d);try{localStorage.setItem("vm-photo",d)}catch(e){}};im.src=r.result};
+r.readAsDataURL(f)});
+
+/* theme toggle */
+document.getElementById("theme").onclick=function(){
+var r=document.documentElement,dark=r.getAttribute("data-theme")?r.getAttribute("data-theme")==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+r.setAttribute("data-theme",dark?"light":"dark")};
+
+/* active nav on scroll */
+var links=[].slice.call(document.querySelectorAll("#nav a"));
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle("active",l.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-30% 0px -60% 0px"});
+links.forEach(function(l){var t=document.querySelector(l.getAttribute("href"));if(t)io.observe(t)});
+</script>
+</body>
+</html>
